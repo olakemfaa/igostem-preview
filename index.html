@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iGo STEM Academy website preview</title>
+<meta name="claude:search" content="Design preview of a new website for a child care and STEM academy with four schools in New Jersey. The home page opens on an animated 3D toy model of the school with a popsicle-stick bridge visitors can test, then follows one day. A standard menu leads to pages for each program, about us, daily schedule, parent questions and contact, with a three-step tour booking page and a chat helper. Daycare website redesign.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Design preview: child care and hands-on learning from 4 months to 13 years, at four schools in New Jersey.">
+<link rel="icon" href="img/badge.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Grandstander:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#hello">Skip to content</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="speech" aria-live="polite" hidden></div>
+<div class="ribbon">Design preview for iGo STEM Academy by icL Digital Services. This is not the academy’s live website.</div>
+<header class="top"><div class="bar-in">
+  <a class="logo" href="#hello" aria-label="iGo STEM Academy, home"><img src="img/badge.png" width="442" height="476" alt=""><span><b>iGo STEM</b> Academy</span></a>
+  <nav id="menu" aria-label="Main"><div class="drop"><button type="button" id="progBtn" aria-expanded="false" aria-controls="progMenu">Programs<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5 6 6l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <div id="progMenu"><a href="#programs"><b>All programs</b></a><a href="#infants"><b>Infants</b><span>4 to 18 months</span></a><a href="#toddlers"><b>Toddlers</b><span>18 to 36 months</span></a><a href="#preschool"><b>Preschool and Pre-K</b><span>From 3, potty-trained</span></a><a href="#kindergarten"><b>Kindergarten and 1st grade</b><span>September to June</span></a><a href="#school-age"><b>Before and after care</b><span>6 to 13 years</span></a><a href="#summer-camp"><b>Summer camp</b><span>4 to 13 years</span></a></div></div>
+    <a href="#about">About us</a><a href="#schedule">Daily schedule</a><a href="#questions">Parent questions</a><a href="#contact">Contact</a></nav>
+  <a class="tel" href="#contact">Four NJ schools</a>
+  <a class="btn" href="#book-a-tour">Book a tour</a>
+  <button type="button" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+</div></header>
+<div class="rail"><p><b id="clock">7:00</b><span id="where"></span></p><input id="time" type="range" min="420" max="1122" step="1" value="420" aria-label="Move through the school day"></div>
+
+<main id="main">
+<section class="stop hero" id="hello" data-stop="hero" data-t="420" data-l="540" data-mode="mix" data-where="Good morning">
+  <div class="intro">
+    <h1 data-d="First it falls down. Then they figure it out." data-p="First it falls down. Then {n} figures it out."></h1>
+    <p class="big"><span>Child care where children build, test and try again, from 4 months to 13 years. Four New Jersey schools, open weekdays 7:00 AM to 7:00 PM.</span><b>Child care from 4 months to 13 years, weekdays 7:00 AM to 7:00 PM.</b></p>
+    <div class="row"><a class="btn" href="#book-a-tour">Book a tour</a><a class="btn quiet" href="#programs">See our programs</a></div>
+  </div>
+  <form class="build" id="build" aria-label="Test a bridge"><p id="bridgeSays" role="status">Which bridge will hold the truck?</p>
+    <div class="shapes" role="group" aria-label="Bridge shape">
+      <button type="button" data-shape="flat" aria-pressed="true"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M4 15h52" /></svg>Flat</button>
+      <button type="button" data-shape="arch" aria-pressed="false"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M4 23Q30 -3 56 23" /></svg>Arch</button>
+      <button type="button" data-shape="tri" aria-pressed="false"><svg viewBox="0 0 60 30" aria-hidden="true"><path d="M4 24h52M4 24 14 7 25 24 35 7 46 24 56 7M14 7h42" /></svg>Triangles</button>
+      <button type="submit" class="go" id="go">Go</button>
+    </div></form>
+</section>
+
+<section class="solid band strong" data-c="camp" id="how" data-where="How we teach"><div class="wrap" id="howBox"></div></section>
+
+<section class="solid classes-home" id="classes" data-where="Programs"><div class="wrap">
+  <h2>Find your child’s class</h2><ul class="classes" id="classList"></ul>
+  <dl class="glance"><div><dt>Small groups</dt><dd>One teacher for every four babies, or every six toddlers</dd></div><div><dt>Photos through the day</dt><dd>Updates, pictures and videos in the Tadpoles app</dd></div><div><dt>A code for every family</dt><dd>You need your own to open the front door</dd></div><div><dt>Come by any time</dt><dd>Parents can visit at any point in the day</dd></div></dl>
+  <div class="walk"><div><h2>Walk through a day</h2><p>Keep scrolling to follow the school from drop-off to pick-up.</p></div><a class="btn quiet" href="#schedule">See the full schedule</a></div>
+</div></section>
+
+<section class="stop flip" id="morning" data-stop="gate" data-t="450" data-l="515" data-mode="day" data-where="The front door"><article class="card" data-c="gate">
+  <p class="who"><b>7:30</b> The front door</p><h2>Your code opens the door.</h2>
+  <p>Every family has its own. You sign your child in at the kiosk, walk them to their room and say goodbye there.</p><blockquote><p>“The teachers are so great and welcoming every day my son loves going and has so much fun.”</p><footer>J. Ruiz, parent</footer></blockquote>
+</article></section>
+<section class="stop" id="day-infant" data-stop="infant" data-t="555" data-mode="room" data-where="Infant room"><article class="card" data-c="infant"><img class="shot" src="img/room-infant.jpg" alt="The infant room wall, painted with hills, clouds and hot air balloons">
+  <p class="who"><b>9:15</b> Infant room</p><h2>Hot air balloons on the wall. Babies on the move.</h2>
+  <p>It’s morning playtime. Feedings and naps still follow the schedule you gave us.</p><p class="links"><a class="more" href="#infants">About the infant program</a></p>
+</article></section>
+<section class="stop flip" id="day-toddler" data-stop="toddler" data-t="585" data-mode="room" data-where="Toddler room"><article class="card" data-c="toddler"><img class="shot" src="img/room-toddler.jpg" alt="Toddlers scooping and pouring at the sand table">
+  <p class="who"><b>9:45</b> Toddler room</p><h2>How much sand fits in a cup?</h2>
+  <p>They’ll find out, spill it and check again. Choice time comes before snack, and then everyone heads outside.</p><p class="links"><a class="more" href="#toddlers">About the toddler program</a></p>
+</article></section>
+<section class="stop" id="day-kinder" data-stop="kinder" data-t="630" data-mode="room" data-where="Kindergarten"><article class="card" data-c="kinder"><img class="shot" src="img/kinder-3.jpg" alt="Three children building a tower with wooden logs">
+  <p class="who"><b>10:30</b> Kindergarten</p><h2>Reading, math and a robot.</h2>
+  <p>It’s a full school day, and most of it is hands-on. Programming and chess are part of it too.</p><p class="links"><a class="more" href="#kindergarten">About kindergarten and first grade</a></p>
+</article></section>
+<section class="stop flip" id="day-preschool" data-stop="preschool" data-t="660" data-mode="room" data-where="Preschool"><article class="card" data-c="preschool"><img class="shot" src="img/room-preschool.jpg" alt="Children building with foam blocks on a map rug">
+  <p class="who"><b>11:00</b> Preschool and Pre-K</p><h2>Taller. Wider. Try it again.</h2>
+  <p>Letters, numbers and early writing happen in small groups, around blocks, puzzles and dress-up.</p><p class="links"><a class="more" href="#preschool">About preschool and Pre-K</a></p>
+</article></section>
+<section class="stop flip" id="nap" data-stop="toddler" data-t="795" data-mode="day" data-where="Nap time"><article class="card" data-c="nap">
+  <p class="who"><b>1:15</b> Nap time</p><h2>They’re asleep. Check your phone.</h2>
+  <p>Photos, videos and updates come through the Tadpoles app while you’re at work.</p><p class="mail"><img src="img/toddler-3.jpg" alt=""><span><b>Sample update</b>Heard a real clarinet today. Finished lunch. Asleep by 12:45.</span></p><p class="links"><a class="more" href="#questions">How we stay in touch</a></p>
+</article></section>
+<section class="stop" id="day-school" data-stop="school" data-t="945" data-mode="school" data-where="After care"><article class="card" data-c="school"><img class="shot" src="img/outside.jpg" alt="A boy with a purple ball in the outdoor play area">
+  <p class="who"><b>3:45</b> After care</p><h2>Homework help, then the ball comes out.</h2>
+  <p>After care runs from 3:30 to 7:00 PM, with gym time, engineering, robotics, chess and art.</p><p class="links"><a class="more" href="#school-age">About before and after care</a></p>
+</article></section>
+
+<section class="solid band strong" data-c="gate" id="families" data-where="Families"><div class="wrap"><h2>What parents say</h2><div class="quotes" id="homeQuotes"></div></div></section>
+<section class="solid band sky" id="schools" data-where="Our schools"><div class="wrap"><h2>Four schools in New Jersey</h2><div id="homeSchools"></div></div></section>
+
+<section class="stop tour" id="tour" data-stop="tour" data-t="1122" data-mode="tour" data-where="Pick-up time"><div class="card" data-c="tour">
+  <p class="who"><b>6:40</b> Pick-up time</p>
+  <h2 data-d="It held. Come and see how." data-p="It held. Come and show {n} how."></h2>
+  <p>Pick a school, a weekday and a time. You’ll see what’s on at that hour, and you can send your questions ahead.</p>
+  <div class="row"><a class="btn" href="#book-a-tour">Book a tour</a><a class="btn quiet" href="#contact">Find your school</a></div>
+</div></section>
+</main>
+<div id="page" role="main" hidden></div>
+
+<div id="book" role="main" hidden>
+  <header class="bhead"><a class="logo" href="#hello" aria-label="iGo STEM Academy, back to the school"><img src="img/badge.png" width="442" height="476" alt=""><span><b>iGo STEM</b> Academy</span></a><a class="call" href="#contact"><span>Rather talk?</span> Call a school</a></header>
+  <section class="bhero">
+    <div class="pitch">
+      <h1 id="bTitle" tabindex="-1"></h1>
+      <p>Come while school is on. Stand in the room, meet the teachers and see what the children are making.</p>
+      <figure class="bphoto"><img id="bPic" src="img/room-preschool.jpg" width="1280" height="720" alt=""><figcaption id="bCap"></figcaption></figure>
+    </div>
+    <div class="bcard" id="bCard">
+      <form id="bForm" novalidate>
+        <div class="prog"><span id="bCount"></span><i><b id="bBar"></b></i></div>
+        <div id="bStep1"><h2 tabindex="-1">Which school, and who for?</h2>
+          <div class="picks where" id="bSchools" role="group" aria-label="School"></div>
+          <label class="f">Your child’s first name <small>optional</small><input id="bKid" type="text" maxlength="24" autocomplete="off"></label>
+          <p class="q">What would you like to see?</p><div class="picks ages" id="bAges" role="group" aria-label="Program"></div></div>
+        <div id="bStep2" hidden><h2 tabindex="-1">When can you come?</h2>
+          <div class="picks dates" id="bDates" role="group" aria-label="Day"></div>
+          <p class="q">What you’d walk in on</p><div class="picks times" id="bTimes" role="group" aria-label="Time"></div></div>
+        <div id="bStep3" hidden><h2 tabindex="-1">Who should we expect?</h2>
+          <p class="sum" id="bSum"></p>
+          <label class="f">Your name<input id="bName" type="text" autocomplete="name"></label>
+          <div class="two"><label class="f">Mobile number<input id="bPhone" type="tel" inputmode="tel" autocomplete="tel"></label><label class="f">Email <small>optional</small><input id="bMail" type="email" inputmode="email" autocomplete="email"></label></div>
+          <p class="q">When do you need care? <small>optional</small></p><div class="picks when" id="bWhen" role="group" aria-label="When you need care"></div></div>
+        <p class="err" id="bErr" role="alert"></p>
+        <div class="acts"><button class="btn dark" id="bBack" type="button">Back</button><button class="btn" id="bGo" type="submit"></button></div>
+        <p class="fine">The school will confirm by phone or text.</p>
+      </form>
+      <div id="bTicket" tabindex="-1" hidden>
+        <h2>Your tour is booked.</h2>
+        <div class="stub"><p class="kd" id="kDate"></p><p class="kt" id="kTime"></p><p id="kWho"></p><p id="kWhere"></p><p id="kSee"></p></div>
+        <div id="kAskBox"><p class="q">You’re asking</p><ul id="kAsk"></ul></div>
+        <p class="fine">This is a design preview, so nothing was sent to the school. On the finished website, this books the time and the school confirms it.</p>
+        <div class="acts"><a class="btn" id="kCal" href="#">Add to Google Calendar</a><button class="btn dark" id="kEdit" type="button">Change time</button></div>
+      </div>
+    </div>
+  </section>
+  <section class="bask"><div class="wrap"><div><h2>What do you want to know?</h2><p id="bAskNote" aria-live="polite"></p></div><div id="bAsk" role="group" aria-label="Questions for the tour"></div><button class="btn" id="bAskGo" type="button">Pick my time</button></div></section>
+  <section class="bsay"><div class="wrap" id="bQuotes"></div></section>
+  <section class="bend"><div class="wrap"><div><h2>Four schools, 7:00 AM to 7:00 PM.</h2><p>Edison, Chesterfield, Montgomery and Robbinsville, Monday to Friday.</p><p><a href="#contact">See addresses and phone numbers</a></p></div><button class="btn" id="bEndGo" type="button">Pick my time</button></div>
+    <p class="wrap fine">Design preview by icL Digital Services. Photos, schedules and quotes come from the academy’s own website, parent handbook and videos. The photos show the Edison school. Tour times are examples until each school sets its own.</p></section>
+  <button class="btn" id="bStick" type="button">Pick my time</button>
+</div>
+
+<footer class="foot"><div class="wrap"><div class="logo"><img src="img/badge.png" width="442" height="476" alt=""><span><b>iGo STEM</b> Academy</span><p>Monday to Friday, 7:00 AM to 7:00 PM</p><p><a href="mailto:info@gostemacademy.com">info@gostemacademy.com</a></p></div>
+  <nav aria-label="Schools"><h2>Call a school</h2><a href="tel:+17322439793">Edison (732) 243-9793</a><a href="tel:+16094005090">Chesterfield (609) 400-5090</a><a href="tel:+19083410109">Montgomery (908) 341-0109</a><a href="tel:+16092083862">Robbinsville (609) 208-3862</a></nav>
+  <nav aria-label="Programs"><h2>Programs</h2><a href="#infants">Infants</a><a href="#toddlers">Toddlers</a><a href="#preschool">Preschool and Pre-K</a><a href="#kindergarten">Kindergarten and 1st grade</a><a href="#school-age">Before and after care</a><a href="#summer-camp">Summer camp</a></nav>
+  <nav aria-label="For parents"><h2>For parents</h2><a href="#about">About us</a><a href="#schedule">Daily schedule</a><a href="#questions">Parent questions</a><a href="#contact">Contact</a><a href="https://www.igostem.com/pages/forms">Forms</a><a href="https://www.facebook.com/gostemacademy">Facebook</a><a href="https://www.instagram.com/stemacademyofedison">Instagram</a></nav>
+  <p class="fine">Design preview by icL Digital Services. The logo, photos, schedules and quotes come from the academy’s own website, parent handbook and videos. The photos show the Edison school. The Tadpoles update is a sample.</p></div></footer>
+
+<div class="bar"><a class="btn dark" href="#contact">Call</a><a class="btn" href="#book-a-tour">Book a tour</a></div>
+<button id="chatBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="chat"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31" fill="#1fa7e8"/><path d="M12 30C8 12 24 6 33 8c14 0 22 9 19 23-5-1-9-5-11-10-6 5-18 9-29 9z" fill="#6b3a22"/><circle cx="32" cy="34" r="18" fill="#fbd9c4"/><path d="M13 32C10 13 26 9 33 10c13 1 19 10 17 21-5-2-8-5-10-10-7 6-17 9-27 11z" fill="#6b3a22"/><g fill="#0d2f5e"><circle cx="26" cy="35" r="2.6"/><circle cx="39" cy="35" r="2.6"/></g><path d="M25 42a8 6 0 0 0 15 0" fill="none" stroke="#0d2f5e" stroke-width="2.8" stroke-linecap="round"/></svg><span>Ask a question</span></button>
+<section id="chat" role="dialog" aria-label="Chat helper" hidden>
+  <header><div><h2>Ask iGo STEM</h2><p>Automatic helper, not a person</p></div><button class="round" id="chatClose" type="button" aria-label="Close chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button></header>
+  <div id="log" role="log" aria-live="polite" tabindex="0"></div>
+  <div id="chips"></div>
+  <form id="ask"><input id="q" type="text" aria-label="Your question" placeholder="Ask about naps, lunch, hours…" autocomplete="off" maxlength="240"><button class="round" type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button></form>
+</section>
+<script type="module" src="app.js"></script>
+</body>
+</html>
